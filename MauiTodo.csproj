@@ -1,7 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net9.0-android;net9.0-maccatalyst</TargetFrameworks>
+		<!-- For Linux builds, only target Android -->
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('Linux'))">net9.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('Linux'))">net9.0-android;net9.0-maccatalyst</TargetFrameworks>
 
 		<OutputType>Exe</OutputType>
 		<RootNamespace>MauiTodo</RootNamespace>
@@ -22,6 +24,15 @@
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">27.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">14.0</SupportedOSPlatformVersion>
+	</PropertyGroup>
+
+	<!-- Android Signing Configuration -->
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
+		<AndroidKeyStore>true</AndroidKeyStore>
+		<AndroidSigningKeyStore>android-signing/mauitodo.keystore</AndroidSigningKeyStore>
+		<AndroidSigningKeyAlias>mauitodo</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>android</AndroidSigningKeyPass>
+		<AndroidSigningStorePass>android</AndroidSigningStorePass>
 	</PropertyGroup>
 
 	<ItemGroup>

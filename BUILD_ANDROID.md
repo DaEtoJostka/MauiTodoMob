@@ -18,18 +18,34 @@ dotnet workload install maui-android
 
 ### 2. Create Android Signing Keystore
 
-A keystore has been created in the `android-signing` directory (this directory is excluded from git):
+A keystore should be created in the `android-signing` directory (this directory is excluded from git):
 
 ```bash
+mkdir -p android-signing
 keytool -genkey -v -keystore android-signing/mauitodo.keystore \
   -alias mauitodo -keyalg RSA -keysize 2048 -validity 10000 \
-  -storepass android -keypass android \
+  -storepass YOUR_STRONG_PASSWORD -keypass YOUR_STRONG_PASSWORD \
   -dname "CN=MauiTodo, OU=Development, O=MauiTodo, L=Unknown, ST=Unknown, C=US"
 ```
 
-**Note:** For production releases, use a strong password and store it securely. The current password is "android" for development purposes only.
+**Important Security Notes:**
+- Replace `YOUR_STRONG_PASSWORD` with a strong, secure password
+- For development/testing, you can use a simple password like "android"
+- For production releases, use a strong password and store it securely (e.g., in a password manager or CI/CD secrets)
+- Never commit passwords or keystores to version control
 
 ## Building the APK
+
+### Environment Variables (Optional)
+
+For production builds, you can set passwords via environment variables instead of using the default development password:
+
+```bash
+export AndroidSigningKeyPass="YOUR_STRONG_PASSWORD"
+export AndroidSigningStorePass="YOUR_STRONG_PASSWORD"
+```
+
+The project file will use these environment variables if set, otherwise it defaults to "android" for development.
 
 ### Release Build
 
@@ -37,6 +53,14 @@ To build a signed Android APK in Release configuration:
 
 ```bash
 dotnet publish -f net9.0-android -c Release
+```
+
+Or with custom passwords:
+
+```bash
+dotnet publish -f net9.0-android -c Release \
+  /p:AndroidSigningKeyPass="YOUR_PASSWORD" \
+  /p:AndroidSigningStorePass="YOUR_PASSWORD"
 ```
 
 ### Output Location

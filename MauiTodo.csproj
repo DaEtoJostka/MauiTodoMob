@@ -31,8 +31,8 @@
 		<AndroidKeyStore>true</AndroidKeyStore>
 		<AndroidSigningKeyStore>android-signing/mauitodo.keystore</AndroidSigningKeyStore>
 		<AndroidSigningKeyAlias>mauitodo</AndroidSigningKeyAlias>
-		<AndroidSigningKeyPass>android</AndroidSigningKeyPass>
-		<AndroidSigningStorePass>android</AndroidSigningStorePass>
+		<AndroidSigningKeyPass Condition="'$(AndroidSigningKeyPass)' == ''">android</AndroidSigningKeyPass>
+		<AndroidSigningStorePass Condition="'$(AndroidSigningStorePass)' == ''">android</AndroidSigningStorePass>
 	</PropertyGroup>
 
 	<ItemGroup>

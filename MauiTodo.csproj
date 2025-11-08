@@ -27,7 +27,7 @@
 	</PropertyGroup>
 
 	<!-- Android Signing Configuration -->
-	<PropertyGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
+	<PropertyGroup Condition="'$(TargetFramework)' == 'net9.0-android' AND '$(Configuration)' == 'Release'">
 		<AndroidKeyStore>true</AndroidKeyStore>
 		<AndroidSigningKeyStore>android-signing/mauitodo.keystore</AndroidSigningKeyStore>
 		<AndroidSigningKeyAlias>mauitodo</AndroidSigningKeyAlias>

@@ -16,7 +16,7 @@
                    ReturnType="Done" />
             <Button Grid.Column="1"
                     Text="+"
-                    BackgroundColor="Green"
+                    BackgroundColor="Black"
                     TextColor="White"
                     WidthRequest="48"
                     HeightRequest="48"
@@ -71,7 +71,7 @@
                         </Label>
                         <Button Grid.Column="2"
                                 Text="✕"
-                                BackgroundColor="Tomato"
+                                BackgroundColor="#404040"
                                 TextColor="White"
                                 WidthRequest="48"
                                 HeightRequest="48"

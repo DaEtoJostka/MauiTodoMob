@@ -14,7 +14,7 @@
 		<ApplicationTitle>MauiTodo</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>dev.stekl0.mauitodo</ApplicationId>
+		<ApplicationId>dev.daetojostka.mauitodo</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>

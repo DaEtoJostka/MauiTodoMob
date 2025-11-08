@@ -23,7 +23,7 @@ public partial class TodoViewModel : ObservableObject
     public TodoViewModel(ITodoRepository repository)
     {
         _repository = repository;
-        Items = repository.Items;
+        Items = new ObservableCollection<TodoItem>(_repository.Items);
 
         AddTodoCommand = new RelayCommand(AddTodo, CanAddTodo);
         ToggleCompletedCommand = new RelayCommand<TodoItem>(ToggleCompleted);
